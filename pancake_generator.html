@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор начинок для блинов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #FFD700;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .pancake {
+            width: 200px;
+            height: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .pancake:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .content {
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #DC143C;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .fillings {
+            color: #DC143C;
+            font-size: 1.8rem;
+            font-weight: bold;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .fillings.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .filling-item {
+            padding: 10px 20px;
+            background: rgba(220, 20, 60, 0.1);
+            border-radius: 10px;
+            border: 2px solid #DC143C;
+            transition: all 0.3s ease;
+        }
+
+        .filling-item:hover {
+            background: rgba(220, 20, 60, 0.3);
+            transform: scale(1.05);
+        }
+
+        .instruction {
+            color: #DC143C;
+            font-size: 1rem;
+            margin-top: 20px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .instruction:hover {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pancake svg {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="pancake">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="90" ry="85" fill="#F4A460" stroke="#8B4513" stroke-width="3"/>
+                <ellipse cx="100" cy="95" rx="85" ry="80" fill="#DEB887" opacity="0.6"/>
+                <circle cx="70" cy="80" r="8" fill="#D2691E" opacity="0.4"/>
+                <circle cx="130" cy="90" r="6" fill="#D2691E" opacity="0.4"/>
+                <circle cx="90" cy="120" r="7" fill="#D2691E" opacity="0.4"/>
+                <circle cx="120" cy="110" r="5" fill="#D2691E" opacity="0.4"/>
+                <circle cx="80" cy="100" r="6" fill="#D2691E" opacity="0.4"/>
+            </svg>
+        </div>
+
+        <div class="content">
+            <h1>🥞 Генератор начинок 🥞</h1>
+            <div class="fillings" id="fillings"></div>
+            <p class="instruction">Кликните в любом месте для генерации начинки</p>
+        </div>
+
+        <div class="pancake">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="90" ry="85" fill="#F4A460" stroke="#8B4513" stroke-width="3"/>
+                <ellipse cx="100" cy="95" rx="85" ry="80" fill="#DEB887" opacity="0.6"/>
+                <circle cx="70" cy="80" r="8" fill="#D2691E" opacity="0.4"/>
+                <circle cx="130" cy="90" r="6" fill="#D2691E" opacity="0.4"/>
+                <circle cx="90" cy="120" r="7" fill="#D2691E" opacity="0.4"/>
+                <circle cx="120" cy="110" r="5" fill="#D2691E" opacity="0.4"/>
+                <circle cx="80" cy="100" r="6" fill="#D2691E" opacity="0.4"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        const fillingsContainer = document.getElementById('fillings');
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateFillings() {
+            const fillings = [];
+            let flag = true;
+
+            if (getRandomInt(0, 1) === 1) {
+                const iterations = getRandomInt(0, 2);
+                for (let i = 0; i < iterations; i++) {
+                    const n = getRandomInt(1, 8);
+                    switch (n) {
+                        case 1: fillings.push("солёные огурцы"); break;
+                        case 2: fillings.push("жареный картофель"); break;
+                        case 3: fillings.push("грибы под соусом"); flag = false; break;
+                        case 4: fillings.push("картофельное пюре"); flag = false; break;
+                        case 5: fillings.push("свежий шпинат"); break;
+                        case 6: fillings.push("пекинская капуста"); break;
+                        case 7: fillings.push("помидоры черри"); break;
+                        case 8: fillings.push("свежий помидор"); break;
+                    }
+                }
+
+                if (getRandomInt(0, 1) === 1) {
+                    const n = getRandomInt(1, 8);
+                    switch (n) {
+                        case 1: fillings.push("куриное филе"); break;
+                        case 2: fillings.push("ветчина"); break;
+                        case 3: fillings.push("куриное мясо под соусом"); flag = false; break;
+                        case 4: fillings.push("копчёная колбаска"); break;
+                        case 5: fillings.push("фарш"); break;
+                        case 6: fillings.push("бекон"); break;
+                        case 7: fillings.push("сосиски"); break;
+                        case 8: fillings.push("шашлык"); break;
+                    }
+                }
+
+                if (flag) {
+                    fillings.push("сырный");
+                }
+            } else {
+                const n = getRandomInt(1, 11);
+                switch (n) {
+                    case 1: fillings.push("сырный с припёком"); break;
+                    case 2: fillings.push("студенческий"); break;
+                    case 3: fillings.push("с картофелем и грибами"); break;
+                    case 4: fillings.push("с грибами и сыром"); break;
+                    case 5: fillings.push("чикен хит"); break;
+                    case 6: fillings.push("охотничьи колбаски"); break;
+                    case 7: fillings.push("космос"); break;
+                    case 8: fillings.push("жюльен"); break;
+                    case 9: fillings.push("ветчина и сыр"); break;
+                    case 10: fillings.push("шашлык"); break;
+                    case 11: fillings.push("Илья Муромец"); break;
+                }
+
+                const extraN = getRandomInt(0, 16);
+                if (extraN !== 0) {
+                    switch (extraN) {
+                        case 1: fillings.push("солёные огурцы"); break;
+                        case 2: fillings.push("жареный картофель"); break;
+                        case 3: fillings.push("грибы под соусом"); break;
+                        case 4: fillings.push("картофельное пюре"); break;
+                        case 5: fillings.push("свежий шпинат"); break;
+                        case 6: fillings.push("пекинская капуста"); break;
+                        case 7: fillings.push("помидоры черри"); break;
+                        case 8: fillings.push("свежий помидор"); break;
+                        case 9: fillings.push("куриное филе"); break;
+                        case 10: fillings.push("ветчина"); break;
+                        case 11: fillings.push("куриное мясо под соусом"); break;
+                        case 12: fillings.push("копчёная колбаска"); break;
+                        case 13: fillings.push("фарш"); break;
+                        case 14: fillings.push("бекон"); break;
+                        case 15: fillings.push("сосиски"); break;
+                        case 16: fillings.push("шашлык"); break;
+                    }
+                }
+            }
+
+            return fillings;
+        }
+
+        function displayFillings() {
+            const fillings = generateFillings();
+            
+            fillingsContainer.classList.remove('visible');
+            
+            setTimeout(() => {
+                fillingsContainer.innerHTML = '';
+                
+                fillings.forEach((filling, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'filling-item';
+                    item.textContent = filling;
+                    item.style.transitionDelay = `${index * 0.1}s`;
+                    fillingsContainer.appendChild(item);
+                });
+                
+                fillingsContainer.classList.add('visible');
+            }, 300);
+        }
+
+        document.body.addEventListener('click', displayFillings);
+
+        // Generate initial fillings on page load
+        displayFillings();
+    </script>
+</body>
+</html>
